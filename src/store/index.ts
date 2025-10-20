@@ -1,15 +1,15 @@
-import { configureStore, createSlice } from '@reduxjs/toolkit';
-import { initialState } from "./mock.js";
+import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import initialState from "./mock.js";
+import type { Product } from "../types/Product.js";
 
 const productsSlice = createSlice({
   name: 'products',
-  initialState,
+  initialState: initialState as Product[],
   reducers: {
-    addProduct(state, action) {
+    addProduct(state, action: PayloadAction<Product>) {
       state.push(action.payload);
     },
-    addProducts(state, action) {
-      // action.payload should be an array
+    addProducts(state, action: PayloadAction<Product[]>) {
       state.push(...action.payload);
     },
   },
